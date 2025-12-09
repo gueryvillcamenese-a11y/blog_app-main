@@ -1,0 +1,53 @@
+<%= form_with(model: article, local: true) do |form| %>
+  <% if article.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(article.errors.count, "error") %> prohibieron guardar este artículo:</h2>
+      <ul>
+        <% article.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :title, "Título", style: "display: block" %>
+    <%= form.text_field :title, style: "width: 100%; padding: 0.5rem;" %>
+  </div>
+
+  <div>
+    <%= form.label :content, "Contenido", style: "display: block" %>
+    <%= form.text_area :content, rows: 10, style: "width: 100%; padding: 0.5rem;" %>
+  </div>
+
+  <div>
+    <%= form.label :image, "Imagen de Portada", style: "display: block" %>
+    <%= form.file_field :image, accept: "image/*", style: "margin-bottom: 10px; width: 100%;" %>
+    
+    <div style="background: #f9fafb; padding: 15px; border-radius: 8px; border: 1px solid #e5e7eb; margin-top: 10px;">
+      <p style="margin: 0 0 10px 0; font-weight: 600; color: #374151;">💡 Consejos para subir imágenes:</p>
+      <ul style="margin: 0; padding-left: 20px; color: #6b7280; font-size: 0.9rem; line-height: 1.6;">
+        <li><strong>Formatos:</strong> JPG, PNG, GIF, WEBP</li>
+        <li><strong>Tamaño máximo:</strong> 10 MB (recomendado: menos de 2 MB)</li>
+      </ul>
+    </div>
+    
+    <% if article.image.attached? %>
+      <div style="margin-top: 15px; border: 2px dashed #6001d2; border-radius: 8px; padding: 20px; background: #f8f9fa;">
+        <h4 style="margin: 0 0 10px 0;">Imagen Actual</h4>
+        <% begin %>
+          <%= image_tag url_for(article.image), style: "max-width: 100%; max-height: 300px; object-fit: contain; border-radius: 4px;" %>
+        <% rescue => e %>
+          <p style="color: #888;">Imagen no disponible</p>
+        <% end %>
+        <p style="margin-top: 10px; font-size: 0.9rem; color: #6b7280;">
+          Selecciona una nueva imagen arriba para reemplazarla.
+        </p>
+      </div>
+    <% end %>
+  </div>
+
+  <div>
+    <%= form.submit "Guardar Artículo", style: "margin-top: 1rem; padding: 0.5rem 1rem; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;" %>
+  </div>
+<% end %>
